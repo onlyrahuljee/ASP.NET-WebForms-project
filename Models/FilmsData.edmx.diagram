@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c6670fca29d043aeac229d9438f72dd8" Name="Diagram1">
+        <EntityTypeShape EntityType="filmsModel.Actor" Width="1.5" PointX="8" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="filmsModel.DirectedBy" Width="1.5" PointX="10" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="filmsModel.Film" Width="1.5" PointX="8.125" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="filmsModel.RefAF" Width="1.5" PointX="5.875" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="filmsModel.RefDAF" Width="1.5" PointX="8.125" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="filmsModel.Right" Width="1.5" PointX="2.875" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="filmsModel.Sex" Width="1.5" PointX="0.75" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="filmsModel.sysdiagram" Width="1.5" PointX="5.5" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="filmsModel.TypeUser" Width="1.5" PointX="0.5" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="filmsModel.UserRight" Width="1.5" PointX="3" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="filmsModel.User" Width="1.5" PointX="3" PointY="2.5" IsExpanded="true" />
+        <AssociationConnector Association="filmsModel.FK_RefAF_Actors" ManuallyRouted="false" />
+        <AssociationConnector Association="filmsModel.FK_RefDAF_DirectedBy" ManuallyRouted="false" />
+        <AssociationConnector Association="filmsModel.FK_RefAF_Films" ManuallyRouted="false" />
+        <AssociationConnector Association="filmsModel.FK_RefDAF_Films" ManuallyRouted="false" />
+        <AssociationConnector Association="filmsModel.FK_UserRights_Right" ManuallyRouted="false" />
+        <AssociationConnector Association="filmsModel.FK_Users_Sex" ManuallyRouted="false" />
+        <AssociationConnector Association="filmsModel.FK_Users_TypeUser" ManuallyRouted="false" />
+        <AssociationConnector Association="filmsModel.FK_UserRights_Users" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

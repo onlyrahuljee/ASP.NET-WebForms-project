@@ -1,0 +1,81 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPageAdm.master.cs" Inherits="FIlms.AdministratorPages.MasterPageAdm" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+  
+    </asp:ContentPlaceHolder>
+      <style>
+        #middlepart {text-align:center;background-color:whitesmoke;}
+        .back {background-color: ghostwhite;}
+        .align {text-align:center;background-color:ghostwhite;} 
+
+      </style>
+</head>
+<body class="back">
+    
+    <form id="form1" runat="server">
+    <div >
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        <div>
+            <table style="width: 100%;border-collapse:collapse">
+                <tr>
+                    <%--ЦСС за тд --%>
+                    <td id="middlepart" colspan="3">
+                        <asp:Label ID="lblFilm" runat="server"  Text="Филмотека - администраторска част" Style="font-size: xx-large; text-align:center;
+                            color:#F29734;" Font-Bold="false" Font-Names="Arial Narrow"></asp:Label>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="back" colspan="3" style="text-align:right">
+                        <br />
+                        <%--<asp:Button ID="btnExit" runat="server" Font-Size="1.5em" Text="Изход" BackColor="#B5C7DE" BorderStyle="Inset" ForeColor="#284E98"
+                            BorderColor="#29734" />--%>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="back" style="width:20%;height:100%"></td>
+                    <td class="align" style="align-content:center" >
+                         <asp:Menu CssClass="align" ID="Menu1"  runat="server" OnMenuItemClick="Menu1_MenuItemClick" Orientation="Horizontal" BackColor="#B5C7DE" DynamicHorizontalOffset="2" Font-Names="Verdana" Font-Size="1.5em" ForeColor="#284E98" StaticSubMenuIndent="10px" BorderColor="#E8F3FF" BorderStyle="Inset" DisappearAfter="5">
+                                <DynamicHoverStyle BackColor="#284E98" ForeColor="White" BorderColor="#00CCFF" BorderStyle="Solid" Font-Bold="False" />
+                                <DynamicMenuItemStyle HorizontalPadding="5px" VerticalPadding="2px" />
+                                <DynamicMenuStyle BackColor="#B5C7DE" />
+                                <DynamicSelectedStyle BackColor="#507CD1" />
+                                <Items>
+                                    <asp:MenuItem Text="Актьори" Value="1"></asp:MenuItem>
+                                    <asp:MenuItem Text="Режисьори" Value="2"></asp:MenuItem>
+                                    <asp:MenuItem Text="Филми" Value="3"></asp:MenuItem>
+                                    <asp:MenuItem Text="Пол" Value="4"></asp:MenuItem>
+                                    <asp:MenuItem Text="Вид потребител" Value="5"></asp:MenuItem>
+                                    <asp:MenuItem Text="Потребители" Value="6"></asp:MenuItem>
+                                </Items>
+                                <StaticHoverStyle BackColor="#284E98" ForeColor="White" />
+                                <StaticMenuItemStyle HorizontalPadding="5px" VerticalPadding="2px" />
+                                <StaticSelectedStyle BackColor="#507CD1" />
+                            </asp:Menu>
+                    </td>
+                    <td class="back" style="width:20%;height:100%">
+                        <%--Бутон Изход --%>
+                            <asp:Button ID="btnExit" runat="server" Font-Size="1.5em" Text="Изход"  BackColor="#B5C7DE" BorderStyle="Inset" ForeColor="#284E98"
+                            BorderColor="#29734" CssClass="dynamic selected" Font-Bold="True" Font-Italic="False" Font-Overline="False" Font-Strikeout="False" Font-Underline="True" />
+                    </td>
+                </tr>
+                <tr>
+                    <td class="back" style="width:20%;height100%;"></td>
+                    <td style="width:60%;">
+                        <asp:ContentPlaceHolder ID="CPH1" runat="server">
+                           
+                        </asp:ContentPlaceHolder>
+                    </td>
+                    <td class="back" style="width:20%;height:100%;"></td>
+                </tr>
+            </table>
+        </div>
+        </asp:ContentPlaceHolder>
+    </div>
+    </form>
+</body>
+</html>
