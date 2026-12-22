@@ -1,0 +1,137 @@
+@page "/LogIn"
+@model FIlms.Pages.LogInModel
+@{
+    Layout = null;
+}
+@functions {
+    string Err(string key) => Model.Errors.TryGetValue(key, out var m) ? m : null;
+}
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <form id="form1" method="post">
+    <input type="hidden" asp-for="CheckBox1Visible" />
+    <input type="hidden" asp-for="Panel2Visible" />
+    <input type="hidden" asp-for="Panel3Visible" />
+    <input type="hidden" asp-for="Label4Visible" />
+    <div style="border-style: inherit">
+        @*Първоначалният панел *@
+            <fieldset id="Panel1">
+            <legend>Вход</legend>
+            <table>
+                <tr>
+                    <td>
+                         Име:
+                    </td>
+                    <td>
+                       <input type="text" asp-for="TextBox1" />
+                       @if (Err("TextBox1") != null)
+                       {
+                           <span class="ValidationError" title="Name is a REQUIRED field" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox1")</span>
+                       }
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        Парола</td>
+                    <td>
+                          <input type="password" asp-for="TextBox2" value="" />
+                          @if (Err("TextBox2") != null)
+                          {
+                              <span class="ValidationError" title="Name is a REQUIRED field" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox2")</span>
+                          }
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align:right;"><button type="submit" asp-page-handler="Login" style="width:116px">Вход</button></td>
+                </tr>
+                <tr>
+                    <td >
+                        <button type="submit" asp-page-handler="Forgot">Забравена парола</button>
+                    </td>
+                </tr>
+            </table>
+                </fieldset>
+        @*край на панела*@
+
+        @if (Model.CheckBox1Visible)
+        {
+            <input type="checkbox" asp-for="CheckBox1Checked" onchange="document.getElementById('CheckBox1Toggle').click()" />
+            <label asp-for="CheckBox1Checked">Възстановяване на парола чрез мобилен телефон:</label>
+            <button type="submit" id="CheckBox1Toggle" asp-page-handler="Toggle" style="display:none" tabindex="-1">Toggle</button>
+        }
+
+        @*Панела след натискане на забравена парола*@
+        @if (Model.Panel2Visible)
+        {
+            <fieldset id="Panel2">
+                <legend> Възстановяване на парола чрез таен въпрос:</legend>
+                <table>
+                    <tr>
+                        <td>
+                            Таен въпрос:
+
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Таен отговор</td>
+                        <td>
+                            <input type="text" asp-for="TextBox3" />
+                            @if (Err("TextBox3") != null)
+                            {
+                                <span class="ValidationError" title="Name is a REQUIRED field" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox3")</span>
+                            }
+                            <button type="submit" asp-page-handler="ShowPassword">Виж Парола</button>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+        }
+        @*край на панела *@
+
+        @*Панел за въстановяване на парола с мобилен телефон*@
+        @if (Model.Panel3Visible)
+        {
+            <fieldset id="Panel3">
+                <legend> Възстановяване на парола чрез мобилен телефон</legend>
+                <table>
+
+                    <tr>
+                        <td>
+                            Мобилен телефон :
+                            <span id="Label5">+359</span>
+                        </td>
+                        <td>
+                            <input type="tel" asp-for="TextBox5" maxlength="9" />
+                            @if (Err("TextBox5") != null)
+                            {
+                                <span class="ValidationError" title="Name is a REQUIRED field" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox5")</span>
+                            }
+                            @if (Err("TextBox5Format") != null)
+                            {
+                                <span class="ValidationError" title="тряя няма как" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox5Format")</span>
+                            }
+                            <button type="submit" asp-page-handler="ShowPassword">Виж парола</button>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+        }
+
+       @* край на панела *@
+        </div>
+
+    @if (Model.Label4Visible)
+    {
+        <span id="Label4">Вашата парола е : </span>
+        <input type="text" id="TextBox4" readonly="readonly" style="width:461px;border-style:none" />
+    }
+    </form>
+</body>
+</html>

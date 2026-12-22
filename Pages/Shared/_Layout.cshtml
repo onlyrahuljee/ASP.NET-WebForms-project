@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - My ASP.NET Application</title>
+    <script src="~/Scripts/modernizr-2.6.2.js"></script>
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width" />
+    @await RenderSectionAsync("HeadContent", required: false)
+</head>
+<body>
+    <script src="~/Scripts/jquery-1.8.2.min.js"></script>
+    <script src="~/Scripts/jquery-ui-1.8.24.min.js"></script>
+    <header>
+        <div class="content-wrapper">
+            <div class="float-left">
+                <p class="site-title">
+                    <span style="color:#F29734;font-size:xx-large;">Филмотека</span>
+                </p>
+            </div>
+            <div class="float-right">
+                <section id="login">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <div>
+                            Hello, <a class="username" href="~/Account/Manage" title="Manage your account"><span class="username">@User.Identity.Name</span></a>!
+                            <form method="post" asp-page="/Account/LogOff" style="display:inline"><button type="submit">Log off</button></form>
+                        </div>
+                    }
+                    else
+                    {
+                        <ul>
+                            <li><a id="registerLink" href="~/Register.aspx">Регистрация</a></li>
+                            <li><a id="loginLink" href="~/LogIn.aspx">Вход</a></li>
+                        </ul>
+                    }
+                </section>
+                <nav>
+                    <ul id="menu">
+                        <li><a href="~/Default.aspx">Първоначална страница</a></li>
+
+                        <li><a href="~/Contact.aspx">Контакти</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <div id="body">
+        @await RenderSectionAsync("FeaturedContent", required: false)
+        <section class="content-wrapper main-content clear-fix">
+            @RenderBody()
+        </section>
+    </div>
+    <footer>
+        <div class="content-wrapper">
+            <div class="float-left">
+                <p>&copy; - УНСС</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

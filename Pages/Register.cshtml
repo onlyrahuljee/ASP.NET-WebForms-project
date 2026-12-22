@@ -1,0 +1,133 @@
+@page "/Register"
+@model FIlms.Pages.RegisterModel
+@{
+    Layout = null;
+}
+@functions {
+    string Err(string key) => Model.Errors.TryGetValue(key, out var m) ? m : null;
+}
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <form id="form1" method="post">
+    <div>
+        <fieldset id="Panel1">
+            <legend>Регистрация</legend>
+            <table>
+
+                <tr>
+                    <td>
+                         Потребителско име:
+                    </td>
+                    <td>
+                         <input type="text" asp-for="TextBox1" />
+                         @if (Err("TextBox1") != null)
+                         {
+                             <span class="ValidationError" title="Name is a REQUIRED field" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox1")</span>
+                         }
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        Парола</td>
+                    <td>
+                        <input type="password" asp-for="TextBox2" />
+                        @if (Err("TextBox2") != null)
+                        {
+                            <span class="ValidationError" title="Password is a REQUIRED field" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox2")</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        Повторете парола</td>
+                    <td>
+                         <input type="password" asp-for="TextBox3" />
+                         @if (Err("TextBox3") != null)
+                         {
+                             <span class="ValidationError" title="Password is a REQUIRED field" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox3")</span>
+                         }
+                    </td>
+
+                </tr>
+                <tr>
+                    <td >
+                        Въведете таен въпрос:</td>
+                    <td>
+                        <input type="text" asp-for="TextBox4" />
+                        @if (Err("TextBox4") != null)
+                        {
+                            <span class="ValidationError" title="SQuestion is a REQUIRED field" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox4")</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        Таен отговор:</td>
+                    <td>
+                         <input type="text" asp-for="TextBox5" />
+                         @if (Err("TextBox5") != null)
+                         {
+                             <span class="ValidationError" title="SAnsw is a REQUIRED field" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox5")</span>
+                         }
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        Име:</td>
+                    <td>
+                         <input type="text" asp-for="TextBox6" />
+                         @if (Err("TextBox6") != null)
+                         {
+                             <span class="ValidationError" title="SAnsw is a REQUIRED field" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox6")</span>
+                         }
+                    </td>
+                </tr>
+                <tr>
+                    <td >
+                        Фиамилия:</td>
+                    <td>
+                        <input type="text" asp-for="TextBox7" />
+                        @if (Err("TextBox7") != null)
+                        {
+                            <span class="ValidationError" title="SAnsw is a REQUIRED field" style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("TextBox7")</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Пол:</td>
+                    <td>
+                        <select asp-for="DropDownList1">
+                            <option value="0">Моля,изберете пол</option>
+                            <option value="1">Мъж</option>
+                            <option value="2">Жена</option>
+                        </select>
+                        @if (Err("DropDownList1") != null)
+                        {
+                            <span style="color:#FE2020;font-weight:bold;text-decoration:underline">@Err("DropDownList1")</span>
+                        }
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Дата на раждане:</td>
+                    <td>
+                        <input type="date" asp-for="BirthDate" />
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align:right;"><button type="submit" style="text-decoration:underline">Регистрация</button>
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+    </div>
+    </form>
+</body>
+</html>
